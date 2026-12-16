@@ -226,16 +226,11 @@ export default function LetterDocument({
                   </span>
                 </div>
               )}
-              {bizSettings.bizABN && (
-                <>
-                  <div className="fdiv" />
-                  <div className="abn">
-                    <span className="lbl">ABN:</span> {bizSettings.bizABN}
-                  </div>
-                </>
-              )}
               </div>
-              {(bizSettings.bizInstagram || bizSettings.bizFacebook) && (
+              {/* The ABN sits on this second row: with phone, email, address
+                  AND the ABN on one row it needed ~198mm of the 176mm
+                  available, so every item wrapped onto two lines. */}
+              {(bizSettings.bizInstagram || bizSettings.bizFacebook || bizSettings.bizABN) && (
               <div className="frow">
               {bizSettings.bizInstagram && (
                 <div className="fitem">
@@ -258,6 +253,14 @@ export default function LetterDocument({
                   </span>
                   <span>{bizSettings.bizFacebook}</span>
                 </div>
+              )}
+              {bizSettings.bizABN && (
+                <>
+                  {(bizSettings.bizInstagram || bizSettings.bizFacebook) && <div className="fdiv" />}
+                  <div className="abn">
+                    <span className="lbl">ABN:</span> {bizSettings.bizABN}
+                  </div>
+                </>
               )}
               </div>
               )}

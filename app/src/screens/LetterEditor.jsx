@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { repo } from '../lib/repo';
 import { getOrCreateBusinessSettings } from '../lib/businessSettings';
 import { useToast } from '../context/ToastContext';
 import { useConfirm } from '../context/ConfirmContext';
 import LetterDocument from '../components/LetterDocument';
 import ClientPickerModal from '../components/ClientPickerModal';
+import PdfReadyModal from '../components/PdfReadyModal';
+import { buildLetterPdf, letterPdfFileName } from '../lib/letterPdf';
 import './LetterEditor.css';
 
 export default function LetterEditor({ letterId, initialClientId, onClose }) {
@@ -22,6 +24,9 @@ export default function LetterEditor({ letterId, initialClientId, onClose }) {
   const [recipientName, setRecipientName] = useState('');
   const [body, setBody] = useState('');
   const [showClientPicker, setShowClientPicker] = useState(false);
+  const [pdfBusy, setPdfBusy] = useState(false);
+  const [pdf, setPdf] = useState(null); // { blob, fileName }
+  const rootRef = useRef(null);
 
   const defaultTitle = 'CVA Painting CRM';
 
@@ -80,8 +85,25 @@ export default function LetterEditor({ letterId, initialClientId, onClose }) {
     onClose();
   }
 
-  function handlePrint() {
-    window.print();
+  // Builds a real A4 PDF rather than calling window.print(): iPad Safari
+  // ignores the letter's zero page margins, which clipped the edges and
+  // pushed each page's footer onto the next sheet. See lib/letterPdf.js.
+  async function handlePrint() {
+    if (pdfBusy) return;
+    // Leaving the letter body flushes any pending re-pagination, so the
+    // PDF matches what's on screen right now.
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    setPdfBusy(true);
+    try {
+      const pages = Array.from(rootRef.current.querySelectorAll('.letter-scope .page'));
+      const blob = await buildLetterPdf(pages);
+      setPdf({ blob, fileName: letterPdfFileName(headline, recipientName) });
+    } catch (err) {
+      console.error('Letter PDF failed', err);
+      showToast('Couldn’t make the PDF. Please try again.', 'error');
+    } finally {
+      setPdfBusy(false);
+    }
   }
 
   function handlePickClient(client) {
@@ -95,7 +117,7 @@ export default function LetterEditor({ letterId, initialClientId, onClose }) {
   }
 
   return (
-    <div className="letter-editor">
+    <div className="letter-editor" ref={rootRef}>
       <div className="editor-toolbar">
         <button type="button" className="toolbar-back" onClick={onClose}>
           ← Back
@@ -109,8 +131,8 @@ export default function LetterEditor({ letterId, initialClientId, onClose }) {
               Delete
             </button>
           )}
-          <button type="button" className="toolbar-print" onClick={handlePrint}>
-            🖨 Print / Export PDF
+          <button type="button" className="toolbar-print" onClick={handlePrint} disabled={pdfBusy}>
+            {pdfBusy ? 'Preparing PDF…' : '🖨 Print / Export PDF'}
           </button>
           <button type="button" className="toolbar-save" onClick={handleSave}>
             Save
@@ -130,6 +152,8 @@ export default function LetterEditor({ letterId, initialClientId, onClose }) {
         body={body}
         onBodyChange={setBody}
       />
+
+      {pdf && <PdfReadyModal blob={pdf.blob} fileName={pdf.fileName} onClose={() => setPdf(null)} />}
 
       {showClientPicker && (
         <ClientPickerModal onClose={() => setShowClientPicker(false)} onPick={handlePickClient} />

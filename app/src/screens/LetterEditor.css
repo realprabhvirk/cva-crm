@@ -57,6 +57,10 @@
     display: none !important;
   }
 
+  .nav-shell {
+    display: block !important;
+  }
+
   .nav-content {
     padding: 0 !important;
   }

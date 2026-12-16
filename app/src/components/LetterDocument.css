@@ -295,8 +295,20 @@
   letter-spacing: normal;
 }
 
+/* Applied for the moment a PDF is being rendered (lib/letterPdf.js). */
+.letter-scope.pdf-export [contenteditable]:focus {
+  background: none;
+}
+.letter-scope.pdf-export [contenteditable]:empty:before {
+  content: '';
+}
+
 @media print {
+  /* Block (not flex) layout in print: Safari ignores forced page breaks
+     between flex items, and overflow-x:auto would clip the page edges. */
   .letter-scope .stage {
+    display: block;
+    overflow: visible;
     background: #fff;
     padding: 0;
     gap: 0;
