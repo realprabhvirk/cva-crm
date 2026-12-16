@@ -1,0 +1,104 @@
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.list-header h1 {
+  font-size: 34px;
+}
+
+.new-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 16px 24px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.list-search {
+  width: 100%;
+  font-size: 20px;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.list-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  font-size: 19px;
+  text-align: left;
+  cursor: pointer;
+  flex-wrap: wrap;
+}
+
+.list-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.list-badge.quote {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.list-badge.invoice {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.list-number {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.list-client {
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.list-status {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+.list-status.paid {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+.list-status.unpaid {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.list-empty {
+  color: var(--text-muted);
+  font-size: 19px;
+  padding: 20px 0;
+}

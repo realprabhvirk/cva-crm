@@ -1,0 +1,29 @@
+.toast-stack {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+  width: calc(100% - 48px);
+  max-width: 420px;
+  align-items: center;
+}
+
+.toast {
+  background: var(--navy);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  text-align: center;
+  width: 100%;
+}
+
+.toast-error {
+  background: var(--danger);
+}

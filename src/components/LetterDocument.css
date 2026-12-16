@@ -1,0 +1,327 @@
+/* =====================================================================
+   EXACT PORT of letterhead/index.html's CSS, scoped under .letter-scope
+   instead of html/body (since this now lives inside the CRM app shell).
+   Do not modify colours, fonts, spacing, or the SVG graphics — the
+   printed letter must stay pixel-identical to the original.
+===================================================================== */
+.letter-scope {
+  --navy: #0c2c5e;
+  --navy-deep: #0a2350;
+  --blue-bright: #1c9fe2;
+  --blue-mid: #2e7bc4;
+  --blue-head: #1560bd;
+  --red: #e23a2f;
+  --ink: #1a1a1a;
+  --page-w: 210mm;
+  --page-h: 297mm;
+  --pad-x: 17mm;
+
+  font-family: 'Open Sans', 'Segoe UI', Arial, sans-serif;
+  color: var(--ink);
+}
+
+.letter-scope * {
+  box-sizing: border-box;
+}
+
+.letter-scope .stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 16px 40px;
+  overflow-x: auto;
+  background: #e9ebee;
+}
+
+.letter-scope .page {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--page-w);
+  height: var(--page-h);
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.letter-scope .decor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.letter-scope .content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 34mm var(--pad-x) 38mm;
+}
+
+.letter-scope .header {
+  display: flex;
+  align-items: center;
+  gap: 14mm;
+}
+
+.letter-scope .contact {
+  flex: 0 0 auto;
+  font-size: 11.5pt;
+  line-height: 1.85;
+  color: #132a44;
+}
+
+.letter-scope .contact .row {
+  white-space: nowrap;
+}
+
+.letter-scope .contact .lbl {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: var(--blue-head);
+  margin-right: 4px;
+}
+
+.letter-scope .contact .addr2 {
+  display: block;
+  padding-left: 22px;
+}
+
+.letter-scope .divider {
+  flex: 0 0 auto;
+  width: 3px;
+  align-self: stretch;
+  background: var(--blue-head);
+  margin: 2mm 0;
+  min-height: 26mm;
+}
+
+.letter-scope .brand {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.letter-scope .brand img {
+  height: 34mm;
+  width: auto;
+  display: block;
+}
+
+.letter-scope .title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 12mm;
+}
+
+.letter-scope .headline {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 26pt;
+  letter-spacing: 0.5px;
+  color: var(--blue-head);
+  line-height: 1;
+}
+
+.letter-scope .date-wrap {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14pt;
+  color: var(--blue-head);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.letter-scope .date-wrap .date-val {
+  color: var(--ink);
+  font-family: 'Open Sans', sans-serif;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.letter-scope .to-line {
+  margin-top: 7mm;
+  font-size: 13pt;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.letter-scope .to-line .to-lbl {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.letter-scope .to-line .to-val {
+  min-width: 60mm;
+}
+
+.letter-scope .body {
+  margin-top: 8mm;
+  flex: 1 1 auto;
+  font-size: 12pt;
+  line-height: 1.65;
+  text-align: justify;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.letter-scope .body p {
+  margin: 0 0 4mm;
+}
+
+.letter-scope .signature {
+  margin-top: 6mm;
+  margin-bottom: 4mm;
+  align-self: flex-end;
+  text-align: center;
+  width: 58mm;
+  overflow: visible;
+}
+
+.letter-scope .signature .sig-space {
+  height: 15mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+}
+
+.letter-scope .signature .sig-image {
+  width: 48mm;
+  height: auto;
+  max-width: none;
+  display: block;
+  margin-bottom: -2px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.letter-scope .signature .sig-line {
+  border-top: 2px solid var(--navy);
+  margin: 0 0 3px;
+}
+
+.letter-scope .signature .sig-label {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 12pt;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+}
+
+/* .footer is now a vertical stack of rows. `.frow` carries the exact flex
+   properties .footer itself used to have, so the original contact row
+   lays out identically (including the nowrap shrink-to-fit behaviour that
+   keeps ABN on the same line). */
+.letter-scope .footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2mm;
+  font-size: 10pt;
+  color: #132a44;
+  padding-top: 3mm;
+}
+
+.letter-scope .footer .frow {
+  display: flex;
+  align-items: center;
+  gap: 9mm;
+}
+
+.letter-scope .footer .fitem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.25;
+}
+
+.letter-scope .footer .ic {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.letter-scope .footer .ic svg {
+  width: 13px;
+  height: 13px;
+  fill: #fff;
+}
+
+.letter-scope .footer .fdiv {
+  width: 2px;
+  align-self: stretch;
+  background: #c5ccd6;
+  margin: 1mm 0;
+  min-height: 8mm;
+}
+
+.letter-scope .footer .abn .lbl {
+  font-family: 'Montserrat';
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.letter-scope [contenteditable] {
+  outline: none;
+  cursor: text;
+}
+
+.letter-scope [contenteditable]:focus {
+  background: rgba(28, 159, 226, 0.06);
+}
+
+.letter-scope [contenteditable]:empty:before {
+  content: attr(data-ph);
+  color: #9aa4b0;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+@media print {
+  .letter-scope .stage {
+    background: #fff;
+    padding: 0;
+    gap: 0;
+  }
+  .letter-scope .page {
+    box-shadow: none;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .letter-scope .page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .letter-scope [contenteditable]:focus {
+    background: none;
+  }
+  .letter-scope [contenteditable]:empty:before {
+    content: '';
+  }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}

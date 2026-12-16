@@ -1,0 +1,67 @@
+.clients-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.clients-header h1 {
+  font-size: 34px;
+}
+
+.new-client-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 16px 24px;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.client-search {
+  width: 100%;
+  font-size: 20px;
+  padding: 16px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.client-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.client-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  font-size: 21px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.client-name {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.client-company {
+  color: var(--text-muted);
+  font-size: 17px;
+}
+
+.client-empty {
+  color: var(--text-muted);
+  font-size: 19px;
+  padding: 20px 0;
+}

@@ -1,0 +1,106 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-card h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.modal-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-card label {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.modal-card input,
+.modal-card textarea,
+.modal-card select {
+  font-size: 19px;
+  padding: 14px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 18px;
+  width: 100%;
+  font-family: inherit;
+}
+
+.modal-card input:focus,
+.modal-card textarea:focus,
+.modal-card select:focus {
+  outline: none;
+  border-color: var(--blue);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.modal-actions button {
+  flex: 1;
+  padding: 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-cancel {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border) !important;
+}
+
+.modal-save {
+  background: var(--blue);
+  color: #fff;
+}
+
+.modal-save:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.modal-checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.modal-checkbox-row input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}

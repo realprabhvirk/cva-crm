@@ -1,0 +1,57 @@
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 20, 40, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 24px;
+}
+
+.confirm-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.confirm-card h2 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+
+.confirm-card p {
+  font-size: 19px;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.confirm-actions button {
+  flex: 1;
+  padding: 16px;
+  border-radius: 10px;
+  border: none;
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirm-cancel {
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid var(--border) !important;
+}
+
+.confirm-delete {
+  background: var(--danger);
+  color: #fff;
+}
