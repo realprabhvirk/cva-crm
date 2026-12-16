@@ -1,0 +1,202 @@
+CVA PAINTING — INVOICE/QUOTE GENERATOR
+Project Summary & Notes
+=======================================================================
+
+PART 1 — WHAT WAS ASKED FOR AND WHAT WAS DONE
+-----------------------------------------------------------------------
+
+1) First request: fix the existing invoice generator
+   - You had two similar HTML files in the folder ("cva-invoice-html v3.html"
+     and "CV&A Invoice Generator.html") and weren't sure which was newer or
+     better.
+   - You asked me to: figure out which one was the better/more recent one and
+     keep only that one, remove the password screen (it barely worked and
+     wasn't needed), and add a "convert quote to invoice" button so your
+     client doesn't have to retype everything when a quote turns into a job.
+   - What I did:
+       - Compared both files. Kept "CV&A Invoice Generator.html" (more
+         recently modified, more built-out feature set — undo/redo, etc.)
+         and deleted "cva-invoice-html v3.html".
+       - Removed the password/login screen entirely — the app now opens
+         straight to the dashboard.
+       - Added a "Convert to Invoice" button in two places:
+           a) On every saved quote's card on the dashboard.
+           b) Inside the editor, while a quote is open.
+         Converting carries over client details, line items, notes,
+         template and colour theme, assigns a new invoice number from your
+         existing CVA-I-#### counter, sets today's date and a due date
+         7 days out — and saves as a brand-new invoice document, leaving
+         the original quote untouched.
+       - Tested the whole flow in a real browser (not just reading code):
+         created a quote, converted it both ways, saved, and confirmed
+         both the quote and the new invoice existed separately in storage.
+
+2) Second request: rebuild the app properly as "index.html"
+   - You asked for a full rebuild in one self-contained file (HTML+CSS+JS,
+     no external files, no frameworks), using the file from step 1 as the
+     functional reference. Requirements:
+       - Keep 100% of the existing functionality (dashboard, quote/invoice
+         toggle + convert flow, editor sidebar, line items, GST toggle,
+         notes, auto-numbering, undo/redo, settings modal with logo/theme/
+         bank details, save/load/delete, print, live preview).
+       - The actual invoice/quote DOCUMENT (the printable layout — fonts,
+         spacing, structure) must stay pixel-identical. Only the app
+         "chrome" (dashboard, sidebar, buttons, modals) could be
+         redesigned.
+       - Fix real annoyances: alert() on save should become a proper
+         toast; deleting a document should have a confirm step; the code
+         should be cleaned up (no messy inline handlers, logical
+         structure).
+       - New feature: a "letterhead" picker in Settings pulling from a
+         /letterhead folder in the project, with the brand logo copied
+         into the project root and set as the default logo on first load
+         (before any manual upload), while keeping manual upload working
+         exactly as before.
+   - What I did:
+       - Found the folder was actually named "letterhead" (singular),
+         containing "cva logo new.png" (the round CVA Painting brand mark)
+         and a separate one-page letterhead template (letterhead/index.html
+         — described in Part 2 below).
+       - Copied "cva logo new.png" into the project root and wired it up
+         as the default logo shown before any user uploads their own.
+       - Built a new, self-contained "index.html" in the project root:
+           - Same document-rendering function and the exact same CSS rules
+             for the invoice/quote layout as the original — verified by
+             diffing the rendered HTML output of both files with identical
+             sample data (byte-for-byte identical) and diffing every
+             document-related CSS rule (all 24 matched).
+           - Rebuilt the surrounding app chrome (dashboard, stat cards,
+             sidebar, modals, buttons) with cleaner styling.
+           - Replaced alert() with a toast notification.
+           - Replaced the browser's native confirm() on delete with a
+             proper in-app confirm dialog.
+           - Rewrote all the inline onclick/oninput/onchange handlers as a
+             single event-delegation system (data-action / data-field
+             attributes), grouped the JS into clear sections (state,
+             persistence, document numbering, undo/redo, CRUD, rendering,
+             event handling).
+           - Added: live line-item totals in the sidebar as you type, a
+             dashboard search box (filters by doc number or client name),
+             Ctrl+S to save, re-saving an already-saved document now
+             updates it in place instead of creating a duplicate,
+             "Create New" now always starts as a quote (matches the
+             real workflow), a "Reset to Default" logo button, and a fix
+             so the settings modal no longer closes itself every time you
+             drag a colour slider (that was a bug in the old version).
+           - Added the letterhead picker in Settings (same visual pattern
+             as the existing colour-theme presets), currently listing the
+             one available letterhead ("CVA Painting"); more can be added
+             later by dropping an image next to index.html and adding one
+             line to a small list near the top of the script.
+       - Tested extensively in a real browser: dashboard load, creating a
+         quote, live preview updates, line-item totals, converting a quote
+         to an invoice from both entry points, saving (in-place update vs.
+         new document), the delete confirm dialog (cancel + confirm),
+         search filtering, settings modal (letterhead picker, theme
+         presets, custom RGB colour sliders, logo upload, logo reset),
+         undo/redo, switching between all three layout templates, and a
+         direct diff of the rendered invoice document against the old
+         file to confirm pixel-identical output. No console errors on a
+         clean load.
+   - Files in the project root after this step:
+       - "CV&A Invoice Generator.html"  → left untouched, kept as-is
+       - "index.html"                   → the new rebuilt app
+       - "cva logo new.png"             → default logo, copied from
+                                           /letterhead
+       - "letterhead/" folder            → left untouched (contains the
+                                           original logo file and the
+                                           separate letterhead template)
+
+3) Third request: put the redesign in its own "new" folder instead
+   - After seeing index.html, your feedback was that it looked "the exact
+     same" as the old one and "like AI slop", and that there was no
+     dedicated, visible button for the letterhead picker. You asked for a
+     new subfolder (named "new") containing its own self-contained
+     index.html — a genuinely better version of the app, without changing
+     how the invoice/quote document itself looks — so you could compare it
+     side-by-side with the current one without touching what's already
+     there.
+   - Status: you interrupted this request before I started building it, and
+     instead asked for this summary document plus a write-up of the
+     letterhead file. So the "new" folder has NOT been created yet — that
+     work is still outstanding whenever you're ready to pick it back up.
+     Worth keeping in mind for that next pass: make the letterhead picker
+     an obvious, dedicated control (not just another tile in a grid buried
+     in Settings), and make the visual redesign actually read as different
+     rather than a re-skin.
+
+
+PART 2 — THE LETTERHEAD FILE (letterhead/index.html)
+-----------------------------------------------------------------------
+
+What it is
+   A completely separate, standalone HTML page — not part of the invoice
+   generator at all. It's a one-page digital "CVA Painting" letterhead:
+   a ready-to-print/export A4 page with the company branding already laid
+   out, an editable headline, date, recipient line, and a body area, meant
+   for writing a one-off letter (e.g. a reference letter, notice, or cover
+   letter) on official CVA letterhead.
+
+What it's built on
+   Plain HTML + CSS + a small amount of vanilla JavaScript, all in one file
+   (same "no framework, no build step" approach as the invoice generator).
+   No JS frameworks, no backend — it only ever runs entirely in the
+   browser.
+   - Fonts: pulled from Google Fonts (Montserrat for headings/labels,
+     Open Sans for body text) via a <link> to fonts.googleapis.com — this
+     is the one piece of the whole project that depends on an internet
+     connection; everything else is fully offline.
+   - Page geometry: styled to exact A4 dimensions (210mm x 297mm) with
+     print-specific CSS (@page, @media print rules) so that opening the
+     browser's print dialog and choosing "Save as PDF" produces a clean,
+     correctly-sized page with no browser headers/footers, provided you
+     turn those off in the print dialog (the page even shows a small
+     on-screen tip reminding you to do that).
+
+How it's laid out
+   - A decorative full-page SVG overlay draws the angled navy/blue "bands"
+     in the top-left and bottom-right corners (the diagonal stripe design)
+     — this is inline vector graphics, not an image, so it stays crisp at
+     any resolution and prints cleanly.
+   - Header row: your contact details (phone, email, address, ABN) on the
+     left, a vertical divider line, and the round CVA Painting logo
+     ("cva logo new.png") centered on the right.
+   - Title row: a large "HEADLINE" heading (editable placeholder text) and
+     a "Date:" field, side by side.
+   - "TO" line: recipient name field.
+   - Body: a large open text area for the letter content, justified text.
+   - Signature block: a blank space with a line and "signature" label.
+   - Footer: three contact icons (phone / email / location, all inline SVG
+     icons, not images) plus the ABN, separated by thin dividers.
+
+How the interactivity works
+   - Every editable area (headline, date, recipient, body text) uses a
+     plain HTML feature called contenteditable — this turns a normal
+     <div> into something you can click into and type directly on the
+     page, with no <input> or <textarea> elements and no form to submit.
+     There's nothing stored anywhere; it only exists in that browser tab
+     until you print/export it.
+   - A small script intercepts paste events on those editable areas and
+     forces pasted content to plain text (stripping any formatting that
+     might otherwise be carried in from Word, email, etc.), so the
+     letterhead's own styling is never accidentally overridden by pasted
+     content.
+   - Another small script watches what you type into the "TO" field and
+     live-updates the browser tab's title to "To <recipient name>" — this
+     is a small trick so that when you use "Print → Save as PDF", the
+     browser's default suggested filename is something useful
+     (e.g. "To Jane Smith.pdf") instead of the generic page title.
+   - A single floating "Export / Print PDF" button in the top-right
+     corner calls the browser's native print function (window.print());
+     that button and its tooltip are hidden automatically when the print
+     stylesheet kicks in, so they never show up in the printed/exported
+     result.
+
+Relationship to the invoice generator
+   - It is not linked to or loaded by the invoice generator in any way —
+     it's a separate, independent tool that happens to live in the same
+     project folder and share the same logo file and colour palette
+     (navy/blue) for brand consistency.
+   - It was the source of the default brand logo ("cva logo new.png") that
+     was copied into the invoice generator's project root and wired up as
+     the default logo shown before any manual upload.

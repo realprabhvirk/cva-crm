@@ -1,0 +1,666 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVA Painting — Letterhead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0C2C5E;          /* dark navy blocks */
+    --navy-deep:#0A2350;     /* deepest navy */
+    --blue-bright:#1C9FE2;   /* bright azure diagonal */
+    --blue-mid:#2E7BC4;      /* secondary blue */
+    --blue-head:#1560BD;     /* headings / labels */
+    --red:#E23A2F;           /* tagline red accent */
+    --ink:#1A1A1A;           /* body text */
+    --page-w:210mm;
+    --page-h:297mm;
+    --pad-x:17mm;
+  }
+
+  *{box-sizing:border-box;}
+
+  html,body{
+    margin:0;padding:0;
+    background:#e9ebee;
+    font-family:"Open Sans","Segoe UI",Arial,sans-serif;
+    color:var(--ink);
+  }
+
+  /* ---- Screen framing ---- */
+  .stage{
+    display:flex;flex-direction:column;align-items:center;
+    gap:24px;
+    padding:24px 16px 40px;
+    overflow-x:auto;
+  }
+
+  .page{
+    position:relative;
+    flex:0 0 auto;              /* never let flex distort the A4 aspect on screen */
+    width:var(--page-w);
+    height:var(--page-h);
+    background:#fff;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+    -webkit-print-color-adjust:exact;
+    print-color-adjust:exact;
+  }
+
+  /* Full-page decorative overlay (bands). Sits behind content. */
+  .decor{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* Content lives above the decor */
+  .content{
+    position:relative;
+    z-index:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    padding:34mm var(--pad-x) 38mm;
+  }
+
+  /* ============ HEADER ============ */
+  .header{
+    display:flex;
+    align-items:center;
+    gap:14mm;
+  }
+  .contact{
+    flex:0 0 auto;
+    font-size:11.5pt;
+    line-height:1.85;
+    color:#132a44;
+  }
+  .contact .row{white-space:nowrap;}
+  .contact .lbl{
+    font-family:"Montserrat",sans-serif;
+    font-weight:700;
+    color:var(--blue-head);
+    margin-right:4px;
+  }
+  .contact .addr2{
+    display:block;
+    padding-left:22px;    /* align under "Ginger Street," */
+  }
+
+  .divider{
+    flex:0 0 auto;
+    width:3px;
+    align-self:stretch;
+    background:var(--blue-head);
+    margin:2mm 0;
+    min-height:26mm;
+  }
+
+  .brand{
+    flex:1 1 auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .brand img{
+    height:34mm;
+    width:auto;
+    display:block;
+  }
+
+  /* ============ TITLE ROW ============ */
+  .title-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-top:12mm;
+  }
+  .headline{
+    font-family:"Montserrat",sans-serif;
+    font-weight:800;
+    font-size:26pt;
+    letter-spacing:.5px;
+    color:var(--blue-head);
+    line-height:1;
+  }
+  .date-wrap{
+    font-family:"Montserrat",sans-serif;
+    font-size:14pt;
+    color:var(--blue-head);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .date-wrap .date-val{
+    color:var(--ink);
+    font-family:"Open Sans",sans-serif;
+    font-weight:600;
+    margin-left:4px;
+  }
+
+  /* ============ TO ============ */
+  .to-line{
+    margin-top:7mm;
+    font-size:13pt;
+    color:var(--ink);
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+  }
+  .to-line .to-lbl{font-weight:700;letter-spacing:.5px;}
+  .to-line .to-val{min-width:60mm;}
+
+  /* ============ BODY ============ */
+  .body{
+    margin-top:8mm;
+    flex:1 1 auto;
+    font-size:12pt;
+    line-height:1.65;
+    text-align:justify;
+    color:var(--ink);
+    overflow:hidden;
+  }
+  .body p{margin:0 0 4mm;}
+
+  /* ============ SIGNATURE ============ */
+  .signature{
+    margin-top:6mm;
+    margin-bottom:4mm;
+    align-self:flex-end;
+    text-align:center;
+    width:58mm;
+  }
+  .signature .sig-space{height:14mm;}
+  .signature .sig-line{
+    border-top:2px solid var(--navy);
+    margin:0 0 3px;
+  }
+  .signature .sig-label{
+    font-family:"Montserrat",sans-serif;
+    font-weight:700;
+    font-size:12pt;
+    color:var(--navy);
+    letter-spacing:.5px;
+  }
+
+  /* ============ FOOTER ============ */
+  .footer{
+    display:flex;
+    align-items:center;
+    gap:9mm;
+    font-size:10pt;
+    color:#132a44;
+    padding-top:3mm;
+  }
+  .footer .fitem{display:flex;align-items:center;gap:7px;line-height:1.25;}
+  .footer .ic{
+    flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;
+    background:var(--navy);
+    display:flex;align-items:center;justify-content:center;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .footer .ic svg{width:13px;height:13px;fill:#fff;}
+  .footer .fdiv{
+    width:2px;align-self:stretch;background:#c5ccd6;margin:1mm 0;min-height:8mm;
+  }
+  .footer .abn .lbl{font-family:"Montserrat";font-weight:700;color:var(--navy);}
+
+  /* editable fields — blend in, no boxes */
+  [contenteditable]{
+    outline:none;
+    cursor:text;
+  }
+  [contenteditable]:focus{
+    /* faint helper only on screen */
+    background:rgba(28,159,226,.06);
+  }
+  [contenteditable]:empty:before{
+    content:attr(data-ph);
+    color:#9aa4b0;
+    font-style:italic;
+    font-weight:400;
+    letter-spacing:normal;
+  }
+
+  /* ============ PRINT BUTTON ============ */
+  .toolbar{
+    position:fixed;
+    top:16px;right:16px;
+    z-index:50;
+    text-align:right;
+    font-family:"Open Sans",Arial,sans-serif;
+  }
+  .toolbar button{
+    background:var(--blue-head);
+    color:#fff;border:none;
+    padding:11px 20px;
+    font-size:14px;font-weight:600;
+    border-radius:8px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,.2);
+  }
+  .toolbar button:hover{background:#0f4f9e;}
+  .toolbar .hint{
+    margin-top:8px;
+    max-width:230px;
+    font-size:11px;line-height:1.45;
+    color:#5a6472;
+    background:#fff;
+    padding:8px 10px;border-radius:6px;
+    box-shadow:0 2px 8px rgba(0,0,0,.12);
+  }
+
+  /* ============ PRINT ============ */
+  @page{size:A4 portrait;margin:0;}
+
+  @media print{
+    html,body{background:#fff;}
+    .stage{padding:0;gap:0;}
+    .page{
+      box-shadow:none;
+      width:210mm;height:297mm;
+      margin:0;
+      break-after:page;page-break-after:always;
+    }
+    .page:last-child{break-after:auto;page-break-after:auto;}
+    .toolbar{display:none !important;}
+    [contenteditable]:focus{background:none;}
+    [contenteditable]:empty:before{content:"";}   /* no placeholder in print */
+  }
+</style>
+
+<div class="toolbar">
+  <button onclick="window.print()">🖨 Export / Print PDF</button>
+  <div class="hint">Tip: in the print dialog set <b>Margins → None</b> and turn <b>off</b> “Headers and footers” for a clean export.</div>
+</div>
+
+<div class="stage">
+  <div class="page">
+
+    <!-- ===== Decorative bands (full-page SVG overlay) ===== -->
+    <svg class="decor" viewBox="0 0 210 297" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- ---------- TOP BAND ---------- -->
+      <!-- full-width base -->
+      <rect x="0" y="0" width="210" height="4" fill="#1C9FE2"/>
+      <rect x="0" y="4" width="210" height="11" fill="#0C2C5E"/>
+      <!-- left diagonal wedges (drawn back-to-front): navy / white gap / bright blue -->
+      <polygon points="0,0 80,0 47,31 0,31" fill="#0C2C5E"/>
+      <polygon points="0,0 67,0 34,31 0,31" fill="#ffffff"/>
+      <polygon points="0,0 55,0 22,31 0,31" fill="#1C9FE2"/>
+      <!-- a mid-blue accent sliver riding the navy edge -->
+      <polygon points="55,0 62,0 29,31 22,31" fill="#2E7BC4" opacity="0"/>
+
+      <!-- ---------- BOTTOM BAND (mirror, bottom-right) ---------- -->
+      <rect x="0" y="293" width="210" height="4" fill="#1C9FE2"/>
+      <rect x="0" y="282" width="210" height="11" fill="#0C2C5E"/>
+      <polygon points="210,297 130,297 163,266 210,266" fill="#0C2C5E"/>
+      <polygon points="210,297 143,297 176,266 210,266" fill="#ffffff"/>
+      <polygon points="210,297 155,297 188,266 210,266" fill="#1C9FE2"/>
+    </svg>
+
+    <!-- ===== Content ===== -->
+    <div class="content">
+
+      <!-- Header -->
+      <div class="header">
+        <div class="contact">
+          <div class="row"><span class="lbl">P:</span>0435 932 202</div>
+          <div class="row"><span class="lbl">E:</span>info@cvapainting.com.au</div>
+          <div class="row"><span class="lbl">A:</span>Ginger Street,<span class="addr2">Bahrs Scrub QLD 4207</span></div>
+          <div class="row"><span class="lbl">ABN:</span>54 550 568 099</div>
+        </div>
+        <div class="divider"></div>
+        <div class="brand">
+          <img src="cva logo new.png" alt="CVA Painting — Satisfaction Always">
+        </div>
+      </div>
+
+      <!-- Title row -->
+      <div class="title-row">
+        <div class="headline" contenteditable="true" spellcheck="false" data-ph="HEADLINE">HEADLINE</div>
+        <div class="date-wrap">Date:<span class="date-val" contenteditable="true" spellcheck="false" data-ph="00/00/0000">00/00/0000</span></div>
+      </div>
+
+      <!-- TO -->
+      <div class="to-line">
+        <span class="to-lbl">TO</span>
+        <span class="to-val" contenteditable="true" spellcheck="false" data-ph="Recipient name"></span>
+      </div>
+
+      <!-- Body -->
+      <div class="body" contenteditable="true" spellcheck="false" data-ph="Click here to write your letter…"></div>
+
+      <!-- Signature -->
+      <div class="signature">
+        <div class="sig-space"></div>
+        <div class="sig-line"></div>
+        <div class="sig-label">signature</div>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div class="fitem">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg></span>
+          <span>0435 932 202</span>
+        </div>
+        <div class="fitem">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 5h18c.6 0 1 .4 1 1v12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1V6c0-.6.4-1 1-1zm9 7L4 6.8V7l8 5 8-5v-.2L12 12z"/></svg></span>
+          <span>info@cvapainting.com.au</span>
+        </div>
+        <div class="fitem">
+          <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+          <span>Ginger Street,<br>Bahrs Scrub QLD 4207</span>
+        </div>
+        <div class="fdiv"></div>
+        <div class="abn"><span class="lbl">ABN:</span> 54 550 568 099</div>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /page -->
+</div><!-- /stage -->
+
+<script>
+  // Paste as plain text into any editable field (delegated so it also covers
+  // body elements created later by pagination).
+  document.addEventListener('paste', function(e){
+    var el = e.target.closest && e.target.closest('[contenteditable]');
+    if (!el) return;
+    e.preventDefault();
+    var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+    document.execCommand('insertText', false, text);
+  });
+
+  // Suggest a PDF filename based on the "To" recipient (browsers default
+  // the print/save-as-PDF filename to document.title).
+  var DEFAULT_TITLE = document.title;
+  var toField = document.querySelector('.to-val');
+  function updateTitle(){
+    var name = toField.textContent.trim();
+    document.title = name ? ('To ' + name) : DEFAULT_TITLE;
+  }
+  toField.addEventListener('input', updateTitle);
+  updateTitle();
+
+  // ===================================================================
+  // Pagination engine
+  //
+  // The letter body (".body", contenteditable) is the only region that
+  // flows across pages. Everything else on the first page (header,
+  // title row, "To" line) is fixed and never duplicated. The signature
+  // block always trails the body on whichever page currently ends the
+  // letter; the footer + decorative bands repeat on every page.
+  //
+  // Strategy: on every debounced input, merge all body content back into
+  // page 1, delete every page after it, then re-split that merged content
+  // forward into as many pages as it needs. This is simpler and far more
+  // robust than incrementally patching pages, and it makes shrinking
+  // (deleting text / removing pages) fall out for free — there is nothing
+  // to "merge back up" because we always rebuild from a single source.
+  // ===================================================================
+  (function(){
+    var stage = document.querySelector('.stage');
+    var firstPageEl = stage.querySelector('.page');
+    var MAX_PAGES = 500;
+    var EPS = 0.5; // px tolerance for layout rounding
+
+    var decorHTML = firstPageEl.querySelector('.decor').outerHTML;
+    var footerHTML = firstPageEl.querySelector('.footer').outerHTML;
+    var signatureHTML = firstPageEl.querySelector('.signature').outerHTML;
+
+    // pages[i] = { pageEl, bodyEl }
+    var pages = [{ pageEl: firstPageEl, bodyEl: firstPageEl.querySelector('.body') }];
+
+    function htmlToElement(html){
+      var tmpl = document.createElement('template');
+      tmpl.innerHTML = html.trim();
+      return tmpl.content.firstElementChild;
+    }
+
+    function createContinuationPage(){
+      var pageEl = document.createElement('div');
+      pageEl.className = 'page';
+      pageEl.appendChild(htmlToElement(decorHTML));
+
+      var contentEl = document.createElement('div');
+      contentEl.className = 'content';
+
+      var bodyEl = document.createElement('div');
+      bodyEl.className = 'body';
+      bodyEl.setAttribute('contenteditable', 'true');
+      bodyEl.setAttribute('spellcheck', 'false');
+      contentEl.appendChild(bodyEl);
+
+      contentEl.appendChild(htmlToElement(footerHTML));
+      pageEl.appendChild(contentEl);
+      return { pageEl: pageEl, bodyEl: bodyEl };
+    }
+
+    function ensurePage(idx){
+      if (pages[idx]) return;
+      var p = createContinuationPage();
+      pages[idx - 1].pageEl.after(p.pageEl);
+      pages[idx] = p;
+    }
+
+    function overflows(bodyEl){
+      return bodyEl.scrollHeight > bodyEl.clientHeight + EPS;
+    }
+
+    // Find the boundary (node, offset) where the FIRST overflowing line of
+    // `container` begins, walking text nodes / <br> in document order and
+    // using getClientRects() (one rect per wrapped visual line) so we
+    // split exactly at a line start — never mid-line.
+    function findSplitBoundary(container, maxBottom){
+      var walker = document.createTreeWalker(
+        container,
+        NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
+        { acceptNode: function(n){
+            if (n.nodeType === 3) return n.textContent.length ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+            if (n.nodeType === 1 && n.tagName === 'BR') return NodeFilter.FILTER_ACCEPT;
+            return NodeFilter.FILTER_SKIP; // descend into wrapper elements (div/p/b/i/span…)
+          } }
+      );
+
+      var node;
+      var probe = document.createRange();
+      while ((node = walker.nextNode())) {
+        if (node.nodeType === 3) {
+          probe.selectNodeContents(node);
+          var rects = probe.getClientRects();
+          var lastRect = rects[rects.length - 1];
+          if (!lastRect || lastRect.bottom <= maxBottom + EPS) continue; // whole node fits
+
+          // Binary-search the first character whose line overflows.
+          var len = node.textContent.length;
+          var lo = 0, hi = len;
+          while (lo < hi) {
+            var mid = (lo + hi) >> 1;
+            probe.setStart(node, mid);
+            probe.setEnd(node, mid + 1);
+            var r = probe.getClientRects();
+            var b = r.length ? r[r.length - 1].bottom : probe.getBoundingClientRect().bottom;
+            if (b > maxBottom + EPS) hi = mid; else lo = mid + 1;
+          }
+          return { node: node, offset: lo };
+        } else {
+          var rect = node.getBoundingClientRect();
+          if (rect.bottom > maxBottom + EPS) {
+            var parent = node.parentNode;
+            return { node: parent, offset: Array.prototype.indexOf.call(parent.childNodes, node) };
+          }
+        }
+      }
+
+      // Fallback: no measurable leaf overflowed individually (e.g. a lone
+      // oversized element such as a pasted image) — split between children.
+      var kids = container.childNodes;
+      for (var i = 0; i < kids.length; i++) {
+        var k = kids[i];
+        if (k.nodeType === 1 && k.getBoundingClientRect().bottom > maxBottom + EPS) {
+          return { node: container, offset: i };
+        }
+      }
+      return null;
+    }
+
+    function extractOverflow(bodyEl){
+      var maxBottom = bodyEl.getBoundingClientRect().top + bodyEl.clientHeight;
+      var boundary = findSplitBoundary(bodyEl, maxBottom);
+      if (!boundary) return null;
+      var range = document.createRange();
+      range.setStart(boundary.node, boundary.offset);
+      range.setEnd(bodyEl, bodyEl.childNodes.length);
+      var frag = range.extractContents();
+      return frag.childNodes.length ? frag : null;
+    }
+
+    function mergeAllIntoFirstPage(){
+      var firstBody = pages[0].bodyEl;
+      for (var i = 1; i < pages.length; i++) {
+        var srcBody = pages[i].bodyEl;
+        while (srcBody.firstChild) firstBody.appendChild(srcBody.firstChild);
+      }
+    }
+
+    function removeExtraPages(){
+      for (var i = pages.length - 1; i >= 1; i--) pages[i].pageEl.remove();
+      pages.length = 1;
+      var sig = pages[0].pageEl.querySelector('.signature');
+      if (sig) sig.remove();
+    }
+
+    function splitLoop(){
+      var i = 0;
+      while (i < pages.length && i < MAX_PAGES) {
+        var bodyEl = pages[i].bodyEl;
+        if (overflows(bodyEl)) {
+          var frag = extractOverflow(bodyEl);
+          if (frag) {
+            ensurePage(i + 1);
+            var nextBody = pages[i + 1].bodyEl;
+            nextBody.insertBefore(frag, nextBody.firstChild);
+          }
+        }
+        i++;
+      }
+    }
+
+    // The signature block only belongs on the last page. Attach it there,
+    // and if that page now overflows because of the extra height it takes,
+    // push the minimal tail of content forward and repeat.
+    function finalizeSignature(){
+      var guard = 0;
+      while (guard++ < MAX_PAGES) {
+        var lastIdx = pages.length - 1;
+        var last = pages[lastIdx];
+        var sig = last.pageEl.querySelector('.signature');
+        if (!sig) {
+          sig = htmlToElement(signatureHTML);
+          last.pageEl.querySelector('.content').insertBefore(sig, last.pageEl.querySelector('.footer'));
+        }
+        if (!overflows(last.bodyEl)) break;
+        var frag = extractOverflow(last.bodyEl);
+        if (!frag) break;
+        ensurePage(lastIdx + 1);
+        var nextBody = pages[lastIdx + 1].bodyEl;
+        nextBody.insertBefore(frag, nextBody.firstChild);
+        sig.remove();
+      }
+    }
+
+    function textOffsetBefore(root, node, offset){
+      var r = document.createRange();
+      r.setStart(root, 0);
+      r.setEnd(node, offset);
+      return r.toString().length;
+    }
+
+    function findPositionAtOffset(root, targetOffset){
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      var node, count = 0;
+      while ((node = walker.nextNode())) {
+        var len = node.textContent.length;
+        if (count + len >= targetOffset) return { node: node, offset: targetOffset - count };
+        count += len;
+      }
+      return { node: root, offset: root.childNodes.length };
+    }
+
+    function saveCaret(){
+      var sel = window.getSelection();
+      if (!sel || sel.rangeCount === 0) return null;
+      var range = sel.getRangeAt(0);
+      var pageIdx = -1;
+      for (var i = 0; i < pages.length; i++) {
+        if (pages[i].bodyEl.contains(range.startContainer)) { pageIdx = i; break; }
+      }
+      if (pageIdx === -1) return null;
+      var localOffset;
+      try {
+        localOffset = textOffsetBefore(pages[pageIdx].bodyEl, range.startContainer, range.startOffset);
+      } catch (e) {
+        return null;
+      }
+      var preceding = 0;
+      for (var j = 0; j < pageIdx; j++) preceding += pages[j].bodyEl.textContent.length;
+      return { global: preceding + localOffset };
+    }
+
+    function restoreCaret(saved){
+      if (!saved) return;
+      var remaining = saved.global;
+      for (var i = 0; i < pages.length; i++) {
+        var body = pages[i].bodyEl;
+        var len = body.textContent.length;
+        if (remaining <= len || i === pages.length - 1) {
+          var pos = findPositionAtOffset(body, Math.min(remaining, len));
+          var range = document.createRange();
+          range.setStart(pos.node, pos.offset);
+          range.collapse(true);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          body.focus();
+          return;
+        }
+        remaining -= len;
+      }
+    }
+
+    var isReflowing = false;
+    function reflow(){
+      if (isReflowing) return;
+      isReflowing = true;
+      try {
+        var savedCaret = saveCaret();
+        mergeAllIntoFirstPage();
+        removeExtraPages();
+        splitLoop();
+        finalizeSignature();
+        restoreCaret(savedCaret);
+      } finally {
+        isReflowing = false;
+      }
+    }
+
+    var debounceTimer = null;
+    function scheduleReflow(){
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(reflow, 180);
+    }
+
+    stage.addEventListener('input', function(e){
+      var el = e.target.closest && e.target.closest('.body');
+      if (el) scheduleReflow();
+    });
+
+    // Re-run once webfonts finish loading — initial layout may have used a
+    // fallback font with different metrics.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function(){ reflow(); });
+    }
+
+    reflow();
+  })();
+</script>

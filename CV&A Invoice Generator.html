@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CVA Painting - Invoice & Quote Manager</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .dashboard-header {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo-container {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            color: #003366;
+            margin-bottom: 0.5rem;
+        }
+
+        .header-info p {
+            color: #64748b;
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            margin-left: auto;
+        }
+
+        .btn-settings {
+            padding: 0.75rem 1.5rem;
+            background: #f1f5f9;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-settings:hover {
+            background: #e2e8f0;
+        }
+
+        .action-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            border-color: #00BCD4;
+        }
+
+        .action-card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #003366 0%, #00BCD4 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-card h3 {
+            font-size: 1.5rem;
+            color: #003366;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-card p {
+            color: #64748b;
+        }
+
+        .saved-docs-section {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .saved-docs-section h2 {
+            color: #003366;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .doc-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .doc-card:hover {
+            border-color: #00BCD4;
+            background: #f8fafc;
+        }
+
+        .doc-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+
+        .doc-type-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .doc-type-quote {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .doc-type-invoice {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .doc-card-number {
+            font-weight: 700;
+            color: #003366;
+            font-size: 1.1rem;
+        }
+
+        .doc-card-client {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-card-amount {
+            font-weight: 700;
+            color: #000;
+            font-size: 1.2rem;
+        }
+
+        .doc-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .btn-doc-action {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-doc-action:hover {
+            background: #f1f5f9;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #94a3b8;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Settings Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            color: #003366;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #64748b;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.25rem;
+        }
+
+        .btn-close:hover {
+            background: #f1f5f9;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            font-size: 1rem;
+            color: #003366;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 0.25rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #00BCD4;
+            box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+        }
+
+        .logo-upload-section {
+            border: 2px dashed #cbd5e1;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .logo-upload-section:hover {
+            border-color: #00BCD4;
+            background: rgba(0, 188, 212, 0.05);
+        }
+
+        .logo-preview {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: white;
+        }
+
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-preview-empty {
+            color: #cbd5e1;
+            font-size: 3rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .btn-upload {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: #003366;
+            color: white;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn-upload:hover {
+            opacity: 0.9;
+        }
+
+        /* Color Theme Picker */
+        .theme-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .theme-preset {
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .theme-preset:hover {
+            border-color: #00BCD4;
+        }
+
+        .theme-preset.active {
+            border-color: #003366;
+            background: #f0f9ff;
+        }
+
+        .theme-color-preview {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            justify-content: center;
+        }
+
+        .color-swatch {
+            width: 30px;
+            height: 30px;
+            border-radius: 0.25rem;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .theme-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .custom-color-section {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .color-input-group {
+            margin-bottom: 1rem;
+        }
+
+        .color-input-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .color-preview-box {
+            width: 24px;
+            height: 24px;
+            border-radius: 0.25rem;
+            border: 1px solid #cbd5e1;
+        }
+
+        .color-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .color-input {
+            width: 60px;
+            height: 38px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.25rem;
+            cursor: pointer;
+        }
+
+        .color-text-input {
+            flex: 1;
+        }
+
+        .rgb-sliders {
+            margin-top: 0.75rem;
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .slider-label {
+            width: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .color-slider {
+            flex: 1;
+            height: 8px;
+        }
+
+        .slider-value {
+            width: 40px;
+            text-align: right;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #003366 0%, #00BCD4 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        /* Template Selection */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .template-option {
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .template-option:hover {
+            border-color: #00BCD4;
+        }
+
+        .template-option.active {
+            border-color: #003366;
+            background: #f0f9ff;
+        }
+
+        .template-preview-img {
+            width: 100%;
+            height: 120px;
+            background: #f1f5f9;
+            border-radius: 0.25rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .template-name {
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+
+        /* Editor Layout */
+        .editor-layout {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 400px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            overflow-y: auto;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #003366 0%, #00BCD4 100%);
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .sidebar-content {
+            padding: 1.5rem;
+        }
+
+        .doc-type-toggle {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .toggle-btn.active {
+            background: #003366;
+            color: white;
+        }
+
+        .toggle-btn.inactive {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .line-item {
+            display: grid;
+            grid-template-columns: 1fr 60px 90px 40px;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .line-item input {
+            padding: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-remove {
+            background: #fee;
+            color: #ef4444;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px dashed #00BCD4;
+            background: none;
+            color: #00BCD4;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .action-bar {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-clear {
+            flex: 1;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            color: #64748b;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-preview {
+            flex: 2;
+            padding: 0.75rem;
+            background: linear-gradient(135deg, #003366 0%, #00BCD4 100%);
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Preview Area */
+        .preview-area {
+            flex: 1;
+            background: #64748b;
+            overflow-y: auto;
+            padding: 2rem;
+        }
+
+        .preview-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border-radius: 0.5rem;
+        }
+
+        .document {
+            padding: 3rem;
+        }
+
+        /* Layout 1: Professional */
+        .layout-professional .doc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 3px solid;
+        }
+
+        .layout-professional .brand-logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .layout-professional .brand-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.25rem;
+            font-weight: 800;
+        }
+
+        /* Layout 2: Modern */
+        .layout-modern .doc-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            margin: -3rem -3rem 2rem -3rem;
+            padding: 3rem;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .layout-modern .brand-logo {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: white;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .layout-modern .brand-text h1 {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Layout 3: Minimal */
+        .layout-minimal .doc-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .layout-minimal .brand-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+
+        .layout-minimal .brand-text h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Common Document Styles */
+        .contacts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-box {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #94a3b8;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .invoice-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+        }
+
+        .invoice-table thead th {
+            text-align: left;
+            padding: 1rem 0.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            border-bottom: 2px solid;
+        }
+
+        .invoice-table tbody td {
+            padding: 1rem 0.5rem;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+        }
+
+        .invoice-table .text-right {
+            text-align: right;
+        }
+
+        .invoice-table tfoot td {
+            padding: 0.75rem 0.5rem;
+            font-weight: 600;
+        }
+
+        .invoice-table .total-row td {
+            padding-top: 1rem;
+            border-top: 2px solid;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .doc-footer {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+            margin-top: 2rem;
+        }
+
+        .preview-toolbar {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-toolbar {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            .preview-container, .preview-container * { visibility: visible; }
+            .preview-container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            .preview-toolbar { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // --- Undo/Redo State ---
+        let undoStack = [];
+        let redoStack = [];
+        function pushUndo() {
+            undoStack.push(JSON.stringify(state.formData));
+            if (undoStack.length > 50) undoStack.shift(); // Limit stack size
+            redoStack = [];
+        }
+        function undo() {
+            if (undoStack.length > 0) {
+                redoStack.push(JSON.stringify(state.formData));
+                state.formData = JSON.parse(undoStack.pop());
+                render();
+            }
+        }
+        function redo() {
+            if (redoStack.length > 0) {
+                undoStack.push(JSON.stringify(state.formData));
+                state.formData = JSON.parse(redoStack.pop());
+                render();
+            }
+        }
+        // --- End Undo/Redo ---
+        const state = {
+            view: 'dashboard',
+            selectedTemplate: 'professional',
+            docType: 'quote',
+            logo: null,
+            theme: {
+                preset: 'navy',
+                primary: '#003366',
+                secondary: '#00BCD4',
+                accent: '#EF4444'
+            },
+            bizSettings: {
+                bizName: 'CVA Painting',
+                bizAddress: '',
+                bizABN: '',
+                bizPhone: '54 550 568 099',
+                bizEmail: '',
+                bizWeb: '',
+                bankName: 'Smart Access',
+                bankBSB: '064-401',
+                bankAcc: '1099-6514'
+            },
+            formData: {
+                docNumber: '',
+                docDate: new Date().toISOString().split('T')[0],
+                dueDate: '',
+                clientName: '',
+                clientAddress: '',
+                clientEmail: '',
+                clientPhone: '',
+                clientRef: '',
+                gstRegistered: true,
+                notes: 'This quote is valid for 30 days.',
+                lineItems: [
+                    { desc: '', qty: 1, price: 0 },
+                    { desc: '', qty: 1, price: 0 },
+                    { desc: '', qty: 1, price: 0 }
+                ]
+            },
+            savedDocs: []
+        };
+
+        const themePresets = {
+            navy: { name: 'Navy Blue', primary: '#003366', secondary: '#00BCD4', accent: '#EF4444' },
+            ocean: { name: 'Ocean Blue', primary: '#1e3a8a', secondary: '#3b82f6', accent: '#06b6d4' },
+            forest: { name: 'Forest Green', primary: '#14532d', secondary: '#22c55e', accent: '#84cc16' },
+            sunset: { name: 'Sunset Orange', primary: '#7c2d12', secondary: '#f97316', accent: '#fbbf24' },
+            royal: { name: 'Royal Purple', primary: '#581c87', secondary: '#a855f7', accent: '#ec4899' },
+            slate: { name: 'Slate Gray', primary: '#0f172a', secondary: '#64748b', accent: '#00BCD4' }
+        };
+
+        // Initialize
+        function init() {
+            loadAllData();
+            updateDocNumber();
+            render();
+        }
+
+        function loadAllData() {
+            const savedSettings = localStorage.getItem('cva_settings');
+            if (savedSettings) {
+                state.bizSettings = { ...state.bizSettings, ...JSON.parse(savedSettings) };
+            }
+
+            const savedLogo = localStorage.getItem('cva_logo');
+            if (savedLogo) {
+                state.logo = savedLogo;
+            }
+
+            const savedTheme = localStorage.getItem('cva_theme');
+            if (savedTheme) {
+                state.theme = JSON.parse(savedTheme);
+            }
+
+            const savedDocs = localStorage.getItem('cva_saved_docs');
+            if (savedDocs) {
+                state.savedDocs = JSON.parse(savedDocs);
+            }
+        }
+
+        function saveSettings() {
+            localStorage.setItem('cva_settings', JSON.stringify(state.bizSettings));
+            localStorage.setItem('cva_theme', JSON.stringify(state.theme));
+        }
+
+        function saveLogo(dataUrl) {
+            localStorage.setItem('cva_logo', dataUrl);
+            state.logo = dataUrl;
+        }
+
+        function saveDocument() {
+            const doc = {
+                id: Date.now(),
+                type: state.docType,
+                number: state.formData.docNumber,
+                date: state.formData.docDate,
+                clientName: state.formData.clientName,
+                total: calculateTotals().total,
+                data: JSON.parse(JSON.stringify(state.formData)),
+                template: state.selectedTemplate,
+                theme: JSON.parse(JSON.stringify(state.theme))
+            };
+            state.savedDocs.unshift(doc);
+            localStorage.setItem('cva_saved_docs', JSON.stringify(state.savedDocs));
+            saveCounter();
+        }
+
+        function loadDocument(docId) {
+            const doc = state.savedDocs.find(d => d.id === docId);
+            if (doc) {
+                state.formData = JSON.parse(JSON.stringify(doc.data));
+                state.selectedTemplate = doc.template;
+                state.theme = JSON.parse(JSON.stringify(doc.theme));
+                state.docType = doc.type;
+                state.view = 'editor';
+                render();
+            }
+        }
+
+        function deleteDocument(docId) {
+            if (confirm('Delete this document?')) {
+                state.savedDocs = state.savedDocs.filter(d => d.id !== docId);
+                localStorage.setItem('cva_saved_docs', JSON.stringify(state.savedDocs));
+                render();
+            }
+        }
+
+        function updateDocNumber() {
+            const prefix = state.docType === 'quote' ? 'CVA-Q-' : 'CVA-I-';
+            const key = state.docType === 'quote' ? 'cva_q_count' : 'cva_i_count';
+            const lastNum = parseInt(localStorage.getItem(key) || '0');
+            state.formData.docNumber = prefix + String(lastNum + 1).padStart(4, '0');
+            state.formData.notes = state.docType === 'quote' 
+                ? 'This quote is valid for 30 days.'
+                : 'Thank you for your business. Payment due within 7 days.';
+        }
+
+        function saveCounter() {
+            const key = state.docType === 'quote' ? 'cva_q_count' : 'cva_i_count';
+            const match = state.formData.docNumber.match(/(\d+)$/);
+            if (match) localStorage.setItem(key, match[0]);
+        }
+
+        function formatCurrency(val) {
+            return new Intl.NumberFormat('en-AU', { style: 'currency', currency: 'AUD' }).format(val);
+        }
+
+        function formatDate(dateStr) {
+            return new Date(dateStr).toLocaleDateString('en-AU');
+        }
+
+        function calculateTotals() {
+            const subtotal = state.formData.lineItems.reduce((sum, item) => {
+                return sum + (parseFloat(item.qty) || 0) * (parseFloat(item.price) || 0);
+            }, 0);
+            const gst = state.formData.gstRegistered ? subtotal * 0.1 : 0;
+            const total = subtotal + gst;
+            return { subtotal, gst, total };
+        }
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : { r: 0, g: 0, b: 0 };
+        }
+
+        function rgbToHex(r, g, b) {
+            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+        }
+
+        // Render Dashboard
+        function renderDashboard() {
+            return `
+                <div class="dashboard">
+                    <div class="dashboard-container">
+                        <div class="dashboard-header">
+                            ${state.logo ? `
+                                <div class="logo-container">
+                                    <img src="${state.logo}" alt="Logo">
+                                </div>
+                            ` : `
+                                <div class="logo-container">
+                                    <span style="font-size: 3rem; color: #cbd5e1;">🎨</span>
+                                </div>
+                            `}
+                            <div class="header-info">
+                                <h1>${state.bizSettings.bizName}</h1>
+                                <p>Invoice & Quote Manager</p>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn-settings" onclick="showSettings()">⚙️ Settings</button>
+                            </div>
+                        </div>
+
+                        <div class="action-cards">
+                            <div class="action-card" onclick="createNewDocument()">
+                                <div class="action-card-icon">➕</div>
+                                <h3>Create New</h3>
+                                <p>Start a new quote or invoice</p>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-card-icon">📊</div>
+                                <h3>Total Saved</h3>
+                                <p>${state.savedDocs.length} documents</p>
+                            </div>
+                            <div class="action-card">
+                                <div class="action-card-icon">💰</div>
+                                <h3>Total Value</h3>
+                                <p>${formatCurrency(state.savedDocs.reduce((sum, doc) => sum + doc.total, 0))}</p>
+                            </div>
+                        </div>
+
+                        <div class="saved-docs-section">
+                            <h2>📁 Past Projects</h2>
+                            ${state.savedDocs.length > 0 ? `
+                                <div class="docs-grid">
+                                    ${state.savedDocs.map(doc => `
+                                        <div class="doc-card">
+                                            <div class="doc-card-header">
+                                                <span class="doc-type-badge doc-type-${doc.type}">${doc.type}</span>
+                                                <button class="btn-close" onclick="deleteDocument(${doc.id})" style="width: auto; height: auto;">×</button>
+                                            </div>
+                                            <div class="doc-card-number">${doc.number}</div>
+                                            <div class="doc-card-client">${doc.clientName || 'No Client'}</div>
+                                            <div class="doc-card-amount">${formatCurrency(doc.total)}</div>
+                                            <div class="doc-card-actions">
+                                                <button class="btn-doc-action" onclick="loadDocument(${doc.id})">Edit</button>
+                                                <button class="btn-doc-action" onclick="loadAndPreview(${doc.id})">View</button>
+                                                ${doc.type === 'quote' ? `<button class="btn-doc-action" style="border-color:#00BCD4;color:#00778a;font-weight:600;" onclick="convertToInvoice(${doc.id})">Convert to Invoice</button>` : ''}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : `
+                                <div class="empty-state">
+                                    <div class="empty-state-icon">📄</div>
+                                    <p>No saved documents yet.<br>Click "Create New" to get started!</p>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                </div>
+
+                <div id="settingsModal" class="modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>⚙️ Settings</h2>
+                            <button class="btn-close" onclick="closeSettings()">×</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-section">
+                                <h3>Logo</h3>
+                                <div class="logo-upload-section" onclick="document.getElementById('logoInput').click()">
+                                    <div class="logo-preview">
+                                        ${state.logo ? `<img src="${state.logo}" alt="Logo">` : `<div class="logo-preview-empty">🎨</div>`}
+                                    </div>
+                                    <label class="btn-upload">Upload Logo</label>
+                                    <input type="file" id="logoInput" class="file-input" accept="image/*" onchange="handleLogoUpload(event)">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Color Theme</h3>
+                                <div class="theme-presets">
+                                    ${Object.entries(themePresets).map(([key, theme]) => `
+                                        <div class="theme-preset ${state.theme.preset === key ? 'active' : ''}" onclick="selectThemePreset('${key}')">
+                                            <div class="theme-color-preview">
+                                                <div class="color-swatch" style="background: ${theme.primary};"></div>
+                                                <div class="color-swatch" style="background: ${theme.secondary};"></div>
+                                            </div>
+                                            <div class="theme-name">${theme.name}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+
+                                <div class="custom-color-section">
+                                    <h4 style="margin-bottom: 1rem; font-size: 0.9rem;">Custom Colors</h4>
+                                    
+                                    <div class="color-input-group">
+                                        <div class="color-input-label">
+                                            <div class="color-preview-box" style="background: ${state.theme.primary};"></div>
+                                            Primary Color
+                                        </div>
+                                        <div class="color-controls">
+                                            <input type="color" class="color-input" value="${state.theme.primary}" onchange="updateCustomColor('primary', this.value)">
+                                            <input type="text" class="color-text-input" value="${state.theme.primary}" onchange="updateCustomColor('primary', this.value)">
+                                        </div>
+                                        <div class="rgb-sliders">
+                                            ${renderRgbSliders('primary', state.theme.primary)}
+                                        </div>
+                                    </div>
+
+                                    <div class="color-input-group">
+                                        <div class="color-input-label">
+                                            <div class="color-preview-box" style="background: ${state.theme.secondary};"></div>
+                                            Secondary Color
+                                        </div>
+                                        <div class="color-controls">
+                                            <input type="color" class="color-input" value="${state.theme.secondary}" onchange="updateCustomColor('secondary', this.value)">
+                                            <input type="text" class="color-text-input" value="${state.theme.secondary}" onchange="updateCustomColor('secondary', this.value)">
+                                        </div>
+                                        <div class="rgb-sliders">
+                                            ${renderRgbSliders('secondary', state.theme.secondary)}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Business Details</h3>
+                                <div class="input-group">
+                                    <label>Business Name</label>
+                                    <input type="text" value="${state.bizSettings.bizName}" onchange="updateBizSetting('bizName', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Address</label>
+                                    <textarea rows="2" onchange="updateBizSetting('bizAddress', this.value)">${state.bizSettings.bizAddress}</textarea>
+                                </div>
+                                <div class="input-group">
+                                    <label>ABN</label>
+                                    <input type="text" value="${state.bizSettings.bizABN}" onchange="updateBizSetting('bizABN', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Phone</label>
+                                    <input type="text" value="${state.bizSettings.bizPhone}" onchange="updateBizSetting('bizPhone', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Email</label>
+                                    <input type="email" value="${state.bizSettings.bizEmail}" onchange="updateBizSetting('bizEmail', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Website</label>
+                                    <input type="text" value="${state.bizSettings.bizWeb}" onchange="updateBizSetting('bizWeb', this.value)">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>Bank Details</h3>
+                                <div class="input-group">
+                                    <label>Account Name</label>
+                                    <input type="text" value="${state.bizSettings.bankName}" onchange="updateBizSetting('bankName', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>BSB</label>
+                                    <input type="text" value="${state.bizSettings.bankBSB}" onchange="updateBizSetting('bankBSB', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Account Number</label>
+                                    <input type="text" value="${state.bizSettings.bankAcc}" onchange="updateBizSetting('bankAcc', this.value)">
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" onclick="closeSettings()">Save Settings</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderRgbSliders(colorType, hexColor) {
+            const rgb = hexToRgb(hexColor);
+            return `
+                <div class="slider-group">
+                    <span class="slider-label">R</span>
+                    <input type="range" class="color-slider" min="0" max="255" value="${rgb.r}" 
+                           oninput="updateRgbSlider('${colorType}', 'r', this.value)">
+                    <span class="slider-value">${rgb.r}</span>
+                </div>
+                <div class="slider-group">
+                    <span class="slider-label">G</span>
+                    <input type="range" class="color-slider" min="0" max="255" value="${rgb.g}" 
+                           oninput="updateRgbSlider('${colorType}', 'g', this.value)">
+                    <span class="slider-value">${rgb.g}</span>
+                </div>
+                <div class="slider-group">
+                    <span class="slider-label">B</span>
+                    <input type="range" class="color-slider" min="0" max="255" value="${rgb.b}" 
+                           oninput="updateRgbSlider('${colorType}', 'b', this.value)">
+                    <span class="slider-value">${rgb.b}</span>
+                </div>
+            `;
+        }
+
+        // Render Editor
+        function renderEditor() {
+            return `
+                <div class="editor-layout">
+                    <div class="sidebar">
+                        <div class="sidebar-header">
+                            <button class="back-btn" onclick="changeView('dashboard')">← Dashboard</button>
+                            <h2>${state.bizSettings.bizName}</h2>
+                            <p>Document Editor</p>
+                        </div>
+                        <div class="sidebar-content">
+                            <div class="form-section">
+                                <h3 style="font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Template Layout</h3>
+                                <div class="template-grid" style="grid-template-columns: repeat(3, 1fr);">
+                                    <div class="template-option ${state.selectedTemplate === 'professional' ? 'active' : ''}" onclick="selectTemplate('professional')">
+                                        <div class="template-preview-img">📄</div>
+                                        <div class="template-name">Professional</div>
+                                    </div>
+                                    <div class="template-option ${state.selectedTemplate === 'modern' ? 'active' : ''}" onclick="selectTemplate('modern')">
+                                        <div class="template-preview-img">✨</div>
+                                        <div class="template-name">Modern</div>
+                                    </div>
+                                    <div class="template-option ${state.selectedTemplate === 'minimal' ? 'active' : ''}" onclick="selectTemplate('minimal')">
+                                        <div class="template-preview-img">⚡</div>
+                                        <div class="template-name">Minimal</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3 style="font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Document Type</h3>
+                                <div class="doc-type-toggle">
+                                    <button class="toggle-btn ${state.docType === 'quote' ? 'active' : 'inactive'}" onclick="changeDocType('quote')">Quote</button>
+                                    <button class="toggle-btn ${state.docType === 'invoice' ? 'active' : 'inactive'}" onclick="changeDocType('invoice')">Invoice</button>
+                                </div>
+                                <div class="input-grid">
+                                    <div class="input-group">
+                                        <label>Document #</label>
+                                        <input type="text" value="${state.formData.docNumber}" oninput="updateField('docNumber', this.value)">
+                                    </div>
+                                    <div class="input-group">
+                                        <label>Date</label>
+                                        <input type="date" value="${state.formData.docDate}" oninput="updateField('docDate', this.value)">
+                                    </div>
+                                </div>
+                                ${state.docType === 'invoice' ? `
+                                    <div class="input-group">
+                                        <label>Due Date</label>
+                                        <input type="date" value="${state.formData.dueDate}" oninput="updateField('dueDate', this.value)">
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            <div class="form-section">
+                                <h3 style="font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Client Details</h3>
+                                <div class="input-group">
+                                    <label>Client Name</label>
+                                    <input type="text" placeholder="e.g. John Smith" value="${state.formData.clientName}" oninput="updateField('clientName', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Address</label>
+                                    <textarea rows="2" placeholder="Client Address" oninput="updateField('clientAddress', this.value)">${state.formData.clientAddress}</textarea>
+                                </div>
+                                <div class="input-grid">
+                                    <input type="email" placeholder="Email" value="${state.formData.clientEmail}" oninput="updateField('clientEmail', this.value)">
+                                    <input type="tel" placeholder="Phone" value="${state.formData.clientPhone}" oninput="updateField('clientPhone', this.value)">
+                                </div>
+                                <div class="input-group">
+                                    <label>Project Reference</label>
+                                    <input type="text" placeholder="e.g. Interior Walls" value="${state.formData.clientRef}" oninput="updateField('clientRef', this.value)">
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3 style="font-size: 0.9rem; color: #64748b; text-transform: uppercase; letter-spacing: 1px;">Line Items</h3>
+                                <div id="lineItemsContainer">
+                                    ${state.formData.lineItems.map((item, idx) => `
+                                        <div class="line-item">
+                                            <input type="text" placeholder="Description" value="${item.desc}" oninput="updateLineItem(${idx}, 'desc', this.value)">
+                                            <input type="number" placeholder="Qty" value="${item.qty}" oninput="updateLineItem(${idx}, 'qty', this.value)">
+                                            <input type="number" placeholder="Price" value="${item.price}" oninput="updateLineItem(${idx}, 'price', this.value)">
+                                            <button class="btn-remove" onclick="removeLineItem(${idx})">×</button>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                                <button class="btn-add" onclick="addLineItem()">+ Add Line Item</button>
+                            </div>
+
+                            <div class="form-section">
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="gstCheck" ${state.formData.gstRegistered ? 'checked' : ''} onchange="updateField('gstRegistered', this.checked)">
+                                    <label for="gstCheck">Include GST (10%)</label>
+                                </div>
+                                <div class="input-group">
+                                    <label>Notes / Terms</label>
+                                    <textarea rows="3" oninput="updateField('notes', this.value)">${state.formData.notes}</textarea>
+                                </div>
+                            </div>
+
+                            ${state.docType === 'quote' ? `
+                                <div class="action-bar" style="margin-bottom: 0.75rem;">
+                                    <button class="btn-preview" style="background: linear-gradient(135deg, #00778a 0%, #00BCD4 100%);" onclick="convertCurrentToInvoice()">🔁 Convert to Invoice</button>
+                                </div>
+                            ` : ''}
+                            <div class="action-bar">
+                                <button class="btn-clear" onclick="resetForm()">Clear</button>
+                                <button class="btn-preview" onclick="changeView('preview')">Preview & Save</button>
+                                <button class="btn-preview" onclick="undo()" title="Undo (Ctrl+Z)">Undo</button>
+                                <button class="btn-preview" onclick="redo()" title="Redo (Ctrl+Y)">Redo</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="preview-area">
+                        ${renderDocument()}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Preview Page
+        function renderPreview() {
+            return `
+                <div style="min-height: 100vh; background: #64748b;">
+                    <div class="preview-toolbar">
+                        <button class="btn-toolbar" style="background: #f1f5f9; color: #334155;" onclick="changeView('editor')">← Back to Editor</button>
+                        <div class="toolbar-actions">
+                            <button class="btn-toolbar" style="background: #f1f5f9; color: #334155;" onclick="changeView('dashboard')">🏠 Dashboard</button>
+                            <button class="btn-toolbar" style="background: #10b981; color: white;" onclick="saveAndContinue()">💾 Save Document</button>
+                            <button class="btn-toolbar" style="background: #00BCD4; color: white;" onclick="printDocument()">🖨️ Print / PDF</button>
+                        </div>
+                    </div>
+                    <div class="preview-area">
+                        ${renderDocument()}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Render Document
+        function renderDocument() {
+            const totals = calculateTotals();
+            const filteredItems = state.formData.lineItems.filter(item => item.desc || item.price > 0);
+
+            let layoutClass = `layout-${state.selectedTemplate}`;
+            let headerContent = '';
+
+            if (state.selectedTemplate === 'professional') {
+                headerContent = `
+                    <div class="doc-header" style="border-color: ${state.theme.primary};">
+                        <div class="brand-side">
+                            ${state.logo ? `<img src="${state.logo}" alt="Logo" class="brand-logo">` : ''}
+                            <div class="brand-text">
+                                <h1 style="color: ${state.theme.primary};">${state.bizSettings.bizName}</h1>
+                            </div>
+                        </div>
+                        <div class="meta-side" style="text-align: right;">
+                            <h2 style="font-size: 2rem; color: ${state.theme.secondary}; margin-bottom: 1rem; font-weight: 800; letter-spacing: 2px;">${state.docType.toUpperCase()}</h2>
+                            <div style="font-size: 0.9rem; line-height: 1.8;">
+                                <div><strong style="color: ${state.theme.primary};">No:</strong> ${state.formData.docNumber}</div>
+                                <div><strong style="color: ${state.theme.primary};">Date:</strong> ${formatDate(state.formData.docDate)}</div>
+                                ${state.docType === 'invoice' && state.formData.dueDate ? `<div><strong style="color: ${state.theme.primary};">Due:</strong> ${formatDate(state.formData.dueDate)}</div>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (state.selectedTemplate === 'modern') {
+                headerContent = `
+                    <div class="doc-header" style="--primary: ${state.theme.primary}; --secondary: ${state.theme.secondary};">
+                        <div style="display: flex; align-items: center; gap: 1.5rem;">
+                            ${state.logo ? `<img src="${state.logo}" alt="Logo" class="brand-logo">` : ''}
+                            <div class="brand-text">
+                                <h1>${state.bizSettings.bizName}</h1>
+                                <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; opacity: 0.9;">${state.docType.toUpperCase()}</div>
+                            </div>
+                        </div>
+                        <div style="text-align: right; font-size: 0.9rem; line-height: 1.8;">
+                            <div><strong>No:</strong> ${state.formData.docNumber}</div>
+                            <div><strong>Date:</strong> ${formatDate(state.formData.docDate)}</div>
+                            ${state.docType === 'invoice' && state.formData.dueDate ? `<div><strong>Due:</strong> ${formatDate(state.formData.dueDate)}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            } else {
+                headerContent = `
+                    <div class="doc-header">
+                        ${state.logo ? `<img src="${state.logo}" alt="Logo" class="brand-logo">` : ''}
+                        <div class="brand-text">
+                            <h1 style="color: ${state.theme.primary};">${state.bizSettings.bizName}</h1>
+                            <div style="font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; color: ${state.theme.secondary}; margin: 0.5rem 0;">${state.docType.toUpperCase()}</div>
+                            <div style="font-size: 0.9rem; color: #64748b;">
+                                ${state.formData.docNumber} • ${formatDate(state.formData.docDate)}
+                                ${state.docType === 'invoice' && state.formData.dueDate ? ` • Due: ${formatDate(state.formData.dueDate)}` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return `
+                <div class="preview-container">
+                    <div class="document ${layoutClass}">
+                        ${headerContent}
+
+                        <div class="contacts">
+                            <div class="contact-box">
+                                <div class="contact-label" style="color: ${state.theme.primary};">FROM</div>
+                                ${state.bizSettings.bizAddress ? `<div>${state.bizSettings.bizAddress}</div>` : ''}
+                                ${state.bizSettings.bizABN ? `<div>ABN: ${state.bizSettings.bizABN}</div>` : ''}
+                                ${state.bizSettings.bizPhone ? `<div>${state.bizSettings.bizPhone}</div>` : ''}
+                                ${state.bizSettings.bizEmail ? `<div>${state.bizSettings.bizEmail}</div>` : ''}
+                            </div>
+                            <div class="contact-box">
+                                <div class="contact-label" style="color: ${state.theme.primary};">BILL TO</div>
+                                <strong>${state.formData.clientName || 'Client Name'}</strong>
+                                ${state.formData.clientAddress ? `<div>${state.formData.clientAddress.replace(/\n/g, '<br>')}</div>` : ''}
+                                ${state.formData.clientEmail ? `<div>${state.formData.clientEmail}</div>` : ''}
+                                ${state.formData.clientPhone ? `<div>${state.formData.clientPhone}</div>` : ''}
+                            </div>
+                        </div>
+
+                        ${state.formData.clientRef ? `
+                            <div style="padding: 1rem; margin-bottom: 2rem; border-radius: 0.5rem; background: ${state.theme.secondary}15; border-left: 4px solid ${state.theme.secondary};">
+                                <strong>Project:</strong> ${state.formData.clientRef}
+                            </div>
+                        ` : ''}
+
+                        <table class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">DESCRIPTION</th>
+                                    <th class="text-right" style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">QTY</th>
+                                    <th class="text-right" style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">PRICE</th>
+                                    <th class="text-right" style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${filteredItems.map(item => `
+                                    <tr>
+                                        <td>${item.desc}</td>
+                                        <td class="text-right">${item.qty}</td>
+                                        <td class="text-right">${formatCurrency(item.price)}</td>
+                                        <td class="text-right">${formatCurrency(item.qty * item.price)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="text-right">Subtotal:</td>
+                                    <td class="text-right">${formatCurrency(totals.subtotal)}</td>
+                                </tr>
+                                ${state.formData.gstRegistered ? `
+                                    <tr>
+                                        <td colspan="3" class="text-right">GST (10%):</td>
+                                        <td class="text-right">${formatCurrency(totals.gst)}</td>
+                                    </tr>
+                                ` : ''}
+                                <tr class="total-row">
+                                    <td colspan="3" class="text-right" style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">TOTAL AUD:</td>
+                                    <td class="text-right" style="color: ${state.theme.primary}; border-color: ${state.theme.primary};">${formatCurrency(totals.total)}</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <div class="doc-footer">
+                            <div>
+                                <h4 style="color: ${state.theme.primary}; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;">Notes</h4>
+                                <p style="font-size: 0.85rem; color: #64748b; line-height: 1.8;">${state.formData.notes}</p>
+                            </div>
+                            <div style="padding: 1rem; border-radius: 0.5rem; background: ${state.theme.secondary}10;">
+                                <h4 style="color: ${state.theme.primary}; font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;">Payment Details</h4>
+                                <div style="font-size: 0.85rem; line-height: 1.8;">
+                                    ${state.bizSettings.bankName ? `Acc Name: ${state.bizSettings.bankName}<br>` : ''}
+                                    ${state.bizSettings.bankBSB ? `BSB: ${state.bizSettings.bankBSB}<br>` : ''}
+                                    ${state.bizSettings.bankAcc ? `Acc No: ${state.bizSettings.bankAcc}` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="text-align: center; font-size: 0.75rem; color: #94a3b8; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #f1f5f9;">
+                            ${[state.bizSettings.bizEmail, state.bizSettings.bizPhone, state.bizSettings.bizWeb].filter(Boolean).join(' | ')}
+                            ${state.bizSettings.bizABN ? `<br>ABN: ${state.bizSettings.bizABN}` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event Handlers
+        function createNewDocument() {
+            resetForm();
+            state.view = 'editor';
+            render();
+        }
+
+        function selectTemplate(template) {
+            state.selectedTemplate = template;
+            render();
+        }
+
+        function changeView(view) {
+            state.view = view;
+            render();
+        }
+
+        function changeDocType(type) {
+            state.docType = type;
+            updateDocNumber();
+            render();
+        }
+
+        function updateField(field, value) {
+            pushUndo();
+            state.formData[field] = value;
+            updatePreviewOnly();
+        }
+
+        function updateLineItem(index, field, value) {
+            pushUndo();
+            state.formData.lineItems[index][field] = value;
+            updatePreviewOnly();
+        }
+
+        function addLineItem() {
+            pushUndo();
+            state.formData.lineItems.push({ desc: '', qty: 1, price: 0 });
+            render();
+        }
+
+        function removeLineItem(index) {
+            pushUndo();
+            state.formData.lineItems.splice(index, 1);
+            render();
+        }
+
+        function resetForm() {
+            pushUndo();
+            state.formData = {
+                docNumber: '',
+                docDate: new Date().toISOString().split('T')[0],
+                dueDate: '',
+                clientName: '',
+                clientAddress: '',
+                clientEmail: '',
+                clientPhone: '',
+                clientRef: '',
+                gstRegistered: true,
+                notes: state.docType === 'quote' ? 'This quote is valid for 30 days.' : 'Thank you for your business. Payment due within 7 days.',
+                lineItems: [
+                    { desc: '', qty: 1, price: 0 },
+                    { desc: '', qty: 1, price: 0 },
+                    { desc: '', qty: 1, price: 0 }
+                ]
+            };
+            updateDocNumber();
+        }
+
+        function showSettings() {
+            document.getElementById('settingsModal').classList.add('active');
+        }
+
+        function closeSettings() {
+            document.getElementById('settingsModal').classList.remove('active');
+            saveSettings();
+            render();
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.src = e.target.result;
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const MAX_SIZE = 300;
+                    
+                    let width = img.width;
+                    let height = img.height;
+                    
+                    if (width > height) {
+                        if (width > MAX_SIZE) {
+                            height *= MAX_SIZE / width;
+                            width = MAX_SIZE;
+                        }
+                    } else {
+                        if (height > MAX_SIZE) {
+                            width *= MAX_SIZE / height;
+                            height = MAX_SIZE;
+                        }
+                    }
+                    
+                    canvas.width = width;
+                    canvas.height = height;
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    saveLogo(dataUrl);
+                    render();
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function selectThemePreset(presetKey) {
+            const preset = themePresets[presetKey];
+            state.theme = {
+                preset: presetKey,
+                primary: preset.primary,
+                secondary: preset.secondary,
+                accent: preset.accent
+            };
+            render();
+        }
+
+        function updateCustomColor(colorType, value) {
+            state.theme[colorType] = value;
+            state.theme.preset = 'custom';
+            render();
+        }
+
+        function updateRgbSlider(colorType, channel, value) {
+            const rgb = hexToRgb(state.theme[colorType]);
+            rgb[channel] = parseInt(value);
+            state.theme[colorType] = rgbToHex(rgb.r, rgb.g, rgb.b);
+            state.theme.preset = 'custom';
+            render();
+        }
+
+        function updateBizSetting(field, value) {
+            state.bizSettings[field] = value;
+            saveSettings();
+        }
+
+        function saveAndContinue() {
+            saveDocument();
+            alert('Document saved successfully!');
+            state.view = 'dashboard';
+            resetForm();
+            render();
+        }
+
+        function printDocument() {
+            saveCounter();
+            window.print();
+        }
+
+        function loadAndPreview(docId) {
+            loadDocument(docId);
+            state.view = 'preview';
+            render();
+        }
+
+        // Turns a saved quote into a fresh invoice, ready to review and save.
+        function convertToInvoice(docId) {
+            const doc = state.savedDocs.find(d => d.id === docId);
+            if (!doc || doc.type !== 'quote') return;
+            state.formData = JSON.parse(JSON.stringify(doc.data));
+            state.selectedTemplate = doc.template;
+            state.theme = JSON.parse(JSON.stringify(doc.theme));
+            state.docType = 'quote';
+            state.view = 'editor';
+            convertCurrentToInvoice();
+        }
+
+        // Switches the document currently open in the editor from a quote to an invoice,
+        // carrying over the client details and line items so nothing has to be retyped.
+        function convertCurrentToInvoice() {
+            if (state.docType !== 'quote') return;
+            pushUndo();
+            state.docType = 'invoice';
+            state.formData.docDate = new Date().toISOString().split('T')[0];
+            const due = new Date();
+            due.setDate(due.getDate() + 7);
+            state.formData.dueDate = due.toISOString().split('T')[0];
+            updateDocNumber();
+            state.view = 'editor';
+            render();
+        }
+
+        function render() {
+            const app = document.getElementById('app');
+            
+            // Save scroll positions before render
+            const editorScroll = document.querySelector('.sidebar')?.scrollTop || 0;
+            const previewScroll = document.querySelector('.preview-area')?.scrollTop || 0;
+            
+            let html = '';
+            
+            switch(state.view) {
+                case 'dashboard':
+                    html = renderDashboard();
+                    break;
+                case 'editor':
+                    html = renderEditor();
+                    break;
+                case 'preview':
+                    html = renderPreview();
+                    break;
+            }
+            
+            app.innerHTML = html;
+            
+            // Restore scroll positions after render
+            setTimeout(() => {
+                const sidebar = document.querySelector('.sidebar');
+                const previewArea = document.querySelector('.preview-area');
+                if (sidebar) sidebar.scrollTop = editorScroll;
+                if (previewArea) previewArea.scrollTop = previewScroll;
+            }, 0);
+        }
+
+        function updatePreviewOnly() {
+            const previewArea = document.querySelector('.preview-area');
+            if (previewArea && state.view === 'editor') {
+                const scrollPos = previewArea.scrollTop;
+                previewArea.innerHTML = renderDocument();
+                previewArea.scrollTop = scrollPos;
+            }
+        }
+
+        // --- Keyboard Shortcuts for Undo/Redo ---
+        document.addEventListener('keydown', function(e) {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                e.preventDefault();
+                undo();
+            } else if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.shiftKey && e.key === 'z'))) {
+                e.preventDefault();
+                redo();
+            }
+        });
+        // --- End Keyboard Shortcuts ---
+
+        init();
+    </script>
+</body>
+</html>
